@@ -1,0 +1,48 @@
+import matplotlib.pyplot as plt
+
+# Data
+asset_classes_full = [
+    "Public Provident Fund (PPF)",
+    "Senior Citizen Savings Scheme (SCSS)",
+    "National Savings Certificate (NSC)",
+    "Bank Fixed Deposits (FDs)",
+    "Post Office Monthly Income Scheme",
+    "Debt Mutual Funds",
+    "Government Bonds/Gilt Funds"
+]
+
+short_labels = ["PPF", "SCSS", "NSC", "FDs", "POMIS", "Debt MF", "Govt Bonds"]
+allocations = [25, 20, 15, 15, 10, 10, 5]
+
+# Create improved pie chart
+fig, ax = plt.subplots(figsize=(10, 8))
+wedges, texts, autotexts = ax.pie(
+    allocations,
+    labels=short_labels,
+    autopct="%1.1f%%",
+    startangle=90,
+    pctdistance=0.65,  # percentage label distance from center
+    labeldistance=1.05,  # label distance from center
+    wedgeprops={"edgecolor": "w", "linewidth": 0.8}
+)
+
+# Make percentage labels bolder and readable
+for t in autotexts:
+    t.set_fontsize(11)
+    t.set_weight("bold")
+
+# Add a clear legend with full names
+ax.legend(wedges, asset_classes_full, title="Asset Classes", loc="center left", bbox_to_anchor=(1, 0, 0.4, 1), fontsize=10)
+
+# Title and layout
+ax.set_title("Investment Portfolio Allocation (%)", fontsize=16, fontweight="bold")
+ax.axis('equal')  # Equal aspect ratio ensures pie is drawn as a circle.
+plt.tight_layout()
+
+# Save file for download
+output_path = "/mnt/data/investment_portfolio_pie_chart.png"
+plt.savefig(output_path, dpi=200, bbox_inches="tight")
+plt.show()
+
+# Provide path for user to download
+output_path
